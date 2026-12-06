@@ -17,6 +17,7 @@
 		$location = $row['photo'];
 	}
 	else{
+		if(!in_array(strtolower(isset($fileinfo['extension']) ? $fileinfo['extension'] : ''), array('jpg','jpeg','png','gif'), true)){ header('location:product.php'); exit; }
 		$newFilename=$fileinfo['filename'] ."_". time() . "." . $fileinfo['extension'];
 		move_uploaded_file($_FILES["photo"]["tmp_name"],"upload/" . $newFilename);
 		$location="upload/" . $newFilename;
